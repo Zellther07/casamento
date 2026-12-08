@@ -374,6 +374,8 @@
         });
       } catch (e) { aviso = '<div class="aviso aviso--erro">' + esc(e.message) + '</div>'; }
       if (!chave) aviso = '<div class="aviso aviso--erro"><strong>Chave Pix não configurada.</strong> Defina <code>pix.chave</code> em js/config.js — este QR é só ilustrativo.</div>';
+      // No ar sem o Supabase, o recado não teria onde ser salvo: sem formulário, para não fingir que registrou.
+      const registra = SB.ativo || LOCAL;
       return aviso +
         '<div class="qr" id="qr"></div>' +
         '<div class="copia"><input id="pix-codigo" type="text" readonly value="' + esc(payload) + '" aria-label="Código Pix copia e cola">' +
@@ -381,9 +383,15 @@
         '<ol class="passos">' +
           '<li><span>Abra o app do seu banco e escolha <strong>Pix → Ler QR Code</strong> ou <strong>Pix Copia e Cola</strong>.</span></li>' +
           '<li><span>Confira o valor de <strong>' + fmt(valor) + '</strong> e confirme o pagamento.</span></li>' +
-          '<li><span>Volte aqui e nos conte quem está nos presenteando ♥</span></li>' +
+          (registra
+            ? '<li><span>Volte aqui e nos conte quem está nos presenteando ♥</span></li>'
+            : '<li><span>Pronto! O presente chega direto ao casal ♥</span></li>') +
         '</ol>' +
-        '<div class="divisor">depois de pagar</div>' +
+        (registra ? painelPixForm() : '');
+    }
+
+    function painelPixForm() {
+      return '<div class="divisor">depois de pagar</div>' +
         '<form id="form-pix" novalidate>' +
           '<div class="campo"><label for="pix-nome">Seu nome</label><input id="pix-nome" type="text" autocomplete="name" placeholder="Quem está presenteando?" required></div>' +
           '<div class="campo"><label for="pix-msg">Mensagem para o casal</label><textarea id="pix-msg" rows="2" placeholder="Um recadinho, uma oração, um conselho… (opcional)"></textarea></div>' +
