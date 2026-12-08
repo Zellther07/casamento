@@ -1,0 +1,11 @@
+# Só o site vai para o GitHub (repositório público = GitHub Pages grátis).
+# Convites, banco (Supabase) e o manual ficam só no computador.
+convite/
+supabase/
+README.md
+
+# nunca versionar segredos nem lixo do sistema
+.env*
+*.log
+Thumbs.db
+desktop.ini

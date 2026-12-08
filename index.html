@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Carolina &amp; Gabriel — Casamento</title>
+  <meta name="description" content="Convite do nosso casamento: cerimônia, festa, lista de presentes e confirmação de presença.">
+  <!-- Fora do Google: convidados chegam pelo convite (QR code) ou pelo link -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://casamentocarolegabriel.com.br/">
+  <!-- Prévia no WhatsApp (edite aqui: o WhatsApp não executa JavaScript; imagem e link precisam ser absolutos) -->
+  <meta property="og:title" content="Ana Carolina &amp; Gabriel — 17 de abril de 2027">
+  <meta property="og:description" content="Capela Sagrado Coração, Presidente Venceslau. Cerimônia, festa, lista de presentes e confirmação de presença.">
+  <meta property="og:url" content="https://casamentocarolegabriel.com.br/">
+  <meta property="og:image" content="https://casamentocarolegabriel.com.br/img/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3945a' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 3v18M6 8h12'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Abertura (convite) ===== -->
+  <div class="abertura" id="abertura">
+    <div class="abertura__moldura">
+      <svg class="abertura__cruz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M6 8h12"/></svg>
+      <p class="abertura__pais" id="ab-pais" hidden></p>
+      <p class="abertura__convite" id="ab-convite" hidden>convidam para a celebração do casamento de seus filhos</p>
+      <div class="abertura__monograma" id="ab-iniciais"></div>
+      <p class="abertura__nomes" id="ab-nomes"></p>
+      <p class="abertura__data" id="ab-data"></p>
+      <button class="btn btn--gold" id="btn-abrir" type="button">Abrir convite</button>
+      <p class="abertura__nota">♪ este convite tem música</p>
+    </div>
+  </div>
+
+  <!-- ===== Topo ===== -->
+  <header class="topo" id="topo">
+    <a href="#inicio" class="topo__marca" id="topo-iniciais"></a>
+    <button class="topo__menu" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+    <nav class="topo__nav" id="nav" aria-label="Seções">
+      <a href="#historia">História</a>
+      <a href="#cerimonia">Cerimônia</a>
+      <a href="#festa">Festa</a>
+      <a href="#presentes">Presentes</a>
+      <a href="#rsvp" class="topo__cta">Confirmar presença</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero__fundo" id="hero-fundo"></div>
+      <div class="hero__conteudo">
+        <p class="rotulo">Vamos nos casar</p>
+        <h1 class="hero__nomes" id="hero-nomes"></h1>
+        <p class="hero__data" id="hero-data"></p>
+        <p class="hero__cidade" id="hero-cidade"></p>
+        <div class="contagem" id="contagem" aria-live="off"></div>
+        <a href="#rsvp" class="btn btn--gold">Confirmar presença</a>
+      </div>
+      <a href="#historia" class="hero__seta" aria-label="Rolar para baixo">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- ===== Nossa história ===== -->
+    <section class="secao" id="historia">
+      <div class="container">
+        <header class="secao__cabecalho reveal">
+          <p class="rotulo">Historia nostra</p>
+          <h2>Nossa história</h2>
+          <div class="ornamento"></div>
+        </header>
+        <div class="historia reveal">
+          <div class="historia__texto" id="historia-texto"></div>
+          <figure class="historia__foto" id="historia-foto"></figure>
+        </div>
+        <div class="galeria reveal" id="galeria"></div>
+      </div>
+    </section>
+
+    <!-- ===== Cerimônia ===== -->
+    <section class="secao secao--alt" id="cerimonia">
+      <div class="container">
+        <header class="secao__cabecalho reveal">
+          <p class="rotulo">Sacramentum</p>
+          <h2 id="cerimonia-titulo">Cerimônia</h2>
+          <div class="ornamento"></div>
+          <p class="intro" id="cerimonia-intro" hidden></p>
+        </header>
+        <div class="local reveal" id="local-cerimonia"></div>
+      </div>
+    </section>
+
+    <!-- ===== Festa ===== -->
+    <section class="secao" id="festa">
+      <div class="container">
+        <header class="secao__cabecalho reveal">
+          <p class="rotulo">Convivium</p>
+          <h2 id="festa-titulo">Festa</h2>
+          <div class="ornamento"></div>
+        </header>
+        <div class="local local--invertido reveal" id="local-festa"></div>
+      </div>
+    </section>
+
+    <!-- ===== Presentes ===== -->
+    <section class="secao secao--alt" id="presentes">
+      <div class="container">
+        <header class="secao__cabecalho reveal">
+          <p class="rotulo">Dona</p>
+          <h2>Lista de presentes</h2>
+          <div class="ornamento"></div>
+          <p class="intro">A sua presença é o nosso maior presente. Se quiser nos abençoar com algo a mais, montamos esta lista com carinho. Os presentes são simbólicos: o valor vai direto para o casal começar a vida nova — por Pix, sem taxas, ou por cartão.</p>
+        </header>
+        <div class="filtros reveal" id="filtros"></div>
+        <div class="presentes reveal" id="lista-presentes"></div>
+        <div id="paginacao"></div>
+      </div>
+    </section>
+
+    <!-- ===== Confirmação de presença ===== -->
+    <section class="secao" id="rsvp">
+      <div class="container">
+        <header class="secao__cabecalho reveal">
+          <p class="rotulo">Confirmatio</p>
+          <h2>Confirme sua presença</h2>
+          <div class="ornamento"></div>
+          <p class="intro">Queremos muito celebrar com você. Confirme abaixo para organizarmos tudo com carinho.</p>
+        </header>
+        <div class="rsvp reveal" id="rsvp-caixa">
+          <p class="rsvp__prazo" id="rsvp-prazo"></p>
+          <form id="form-rsvp" novalidate>
+            <div class="campo">
+              <label for="rsvp-nome">Seu nome completo</label>
+              <input id="rsvp-nome" name="nome" type="text" autocomplete="name" placeholder="Como está no convite" required>
+            </div>
+            <div class="campo">
+              <label>Você vai?</label>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="vai" value="sim" checked><span>Sim, estarei lá</span></label>
+                <label class="opcao"><input type="radio" name="vai" value="nao"><span>Não poderei ir</span></label>
+              </div>
+            </div>
+            <div id="rsvp-detalhes">
+              <div class="campo campo--linha" id="rsvp-linha">
+                <div>
+                  <label for="rsvp-telefone">WhatsApp</label>
+                  <input id="rsvp-telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999">
+                </div>
+                <div>
+                  <label for="rsvp-acomp">Acompanhantes</label>
+                  <select id="rsvp-acomp" name="acompanhantes">
+                    <option value="0">Só eu</option>
+                    <option value="1">+ 1 pessoa</option>
+                    <option value="2">+ 2 pessoas</option>
+                    <option value="3">+ 3 pessoas</option>
+                    <option value="4">+ 4 pessoas</option>
+                    <option value="5">+ 5 pessoas</option>
+                  </select>
+                </div>
+              </div>
+              <div class="campo" id="campo-acomp" hidden>
+                <label for="rsvp-nomes-acomp">Nome dos acompanhantes</label>
+                <textarea id="rsvp-nomes-acomp" name="nomes_acompanhantes" rows="2" placeholder="Um por linha"></textarea>
+              </div>
+              <div class="campo">
+                <label for="rsvp-obs">Observações</label>
+                <textarea id="rsvp-obs" name="observacoes" rows="3" placeholder="Restrição alimentar, crianças, cadeirante…"></textarea>
+              </div>
+            </div>
+            <input class="pote" type="text" name="site" tabindex="-1" autocomplete="off">
+            <p class="erro" id="rsvp-erro" hidden></p>
+            <button class="btn btn--gold btn--bloco" id="rsvp-enviar" type="submit">Enviar confirmação</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <svg class="rodape__cruz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M6 8h12"/></svg>
+    <p class="rodape__latim" id="rodape-latim"></p>
+    <p class="rodape__traducao" id="rodape-traducao"></p>
+    <p class="rodape__nomes" id="rodape-nomes"></p>
+    <p class="rodape__data" id="rodape-data"></p>
+    <details class="rodape__creditos" id="rodape-creditos" hidden>
+      <summary>Músicas deste convite</summary>
+      <ul id="rodape-creditos-lista"></ul>
+      <p>Gravações livres via Wikimedia Commons.</p>
+    </details>
+    <p class="rodape__fim">Feito com amor, fé e um pouco de código.</p>
+  </footer>
+
+  <!-- ===== Player ===== -->
+  <div class="player" id="player" aria-label="Música">
+    <button class="player__btn" id="player-toggle" type="button" aria-label="Tocar ou pausar"></button>
+    <div class="player__info">
+      <span class="player__titulo" id="player-titulo">—</span>
+      <span class="player__sub" id="player-sub">música</span>
+    </div>
+    <span class="barras" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button class="player__btn player__btn--sec" id="player-prox" type="button" aria-label="Próxima música"></button>
+  </div>
+  <audio id="audio" preload="none"></audio>
+
+  <!-- ===== Modal de presente / Lightbox / Toast ===== -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="modal__caixa" id="modal-caixa"></div></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/presentes.js"></script>
+  <script src="js/pix.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

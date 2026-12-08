@@ -1,0 +1,10 @@
+Fotos usadas pelo site (nomes definidos em js/config.js):
+
+  img/capa.jpg              fundo da página inicial (horizontal, ~1920px de largura)
+  img/historia.jpg          foto ao lado do texto "Nossa história" (vertical, 4:5)
+  img/galeria/01.jpg ...    galeria (qualquer proporção; até 1600px no lado maior)
+  img/presentes/*.jpg       opcional — foto de cada presente (4:3); sem foto, o site usa o ícone
+
+Dicas:
+- Exporte em JPG (qualidade 80) ou WebP; cada foto com no máximo ~300 KB.
+- Enquanto a foto não existir, o site mostra um espaço elegante no lugar.

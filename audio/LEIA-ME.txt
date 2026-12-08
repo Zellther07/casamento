@@ -1,0 +1,16 @@
+Músicas do site (MP3 192 kbps, geradas direto dos arquivos originais, volume normalizado e suavizado), na ordem definida em js/config.js:
+
+  ave-maria-bach-gounod.mp3   Ave Maria (Bach/Gounod) — John Michel, violoncelo — domínio público
+  panis-angelicus.mp3         Panis Angelicus (Franck) — Coral Ahots-Argiak — CC0
+  ave-maria-schubert.mp3      Ave Maria (Schubert) — Beniamino Gigli, 1948 — domínio público (Internet Archive)
+  ave-verum-corpus.mp3        Ave Verum Corpus (Mozart) — Coro e orquestra de Senftenberg, 2008 — CC BY-SA 3.0
+  ave-maria-bruckner.mp3      Ave Maria (Bruckner) — US Navy Band Sea Chanters — domínio público
+  laudate-dominum.mp3         Laudate Dominum (Mozart) — concerto de 2006, coleção Al Goldstein/ibiblio — CC BY-SA 2.0
+  ave-maria-parsons.mp3       Ave Maria (Parsons) — Coro da St. Paul's Episcopal Church, Indianápolis — CC0
+  salve-regina.mp3            Salve Regina (gregoriano) — Les Petits Chanteurs de Passy — CC BY-SA 3.0
+
+Origem: Wikimedia Commons (commons.wikimedia.org) e Internet Archive (archive.org, Great 78 Project).
+Os créditos aparecem no rodapé do site, como exigem as licenças CC BY-SA.
+
+Para trocar a ordem ou remover faixas, edite "musicas" em js/config.js; o volume inicial está em "volumeMusica".
+Para adicionar uma gravação própria (ex.: coral da paróquia), converta para MP3 128 kbps e inclua na lista.
