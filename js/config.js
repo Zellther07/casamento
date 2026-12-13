@@ -35,22 +35,22 @@ window.CONFIG = {
 
   // ---------- Nossa história ----------
   historia: {
-    foto: 'img/historia.jpg',
-    paragrafos: [                       // CONFIRMAR — texto provisório até vocês mandarem o de vocês
-      'Nos conhecemos num grupo de jovens da paróquia, numa tarde de sábado em que nenhum dos dois queria muito estar lá. Deus, como sempre, tinha outros planos.',
-      'Entre missas, cafés depois da adoração e conversas que nunca terminavam, descobrimos que queríamos caminhar juntos — e caminhar na mesma direção.',
+    foto: 'img/historia.jpg',           // os dois adolescentes, no grupo da paróquia
+    paragrafos: [
+      'Nos conhecemos no grupo de adolescentes da paróquia, viramos amigos e permanecemos no mesmo grupo.',
+      'Entre missas, lanches no sábado e conversas no final de semana, descobrimos que queríamos caminhar juntos — e caminhar na mesma direção.',
       'Agora, com a bênção das nossas famílias e da Igreja, queremos celebrar com vocês o sacramento que vai unir as nossas vidas para sempre.',
     ],
   },
 
-  // Fotos da galeria (arquivos em img/galeria/). Ordem = ordem de exibição.
+  // Fotos da galeria (arquivos em img/galeria/). Ordem = ordem de exibição; "alt" vira a legenda ao ampliar.
   fotos: [
-    { src: 'img/galeria/01.jpg', alt: 'Nós dois' },
-    { src: 'img/galeria/02.jpg', alt: 'Ensaio' },
-    { src: 'img/galeria/03.jpg', alt: 'Pedido' },
-    { src: 'img/galeria/04.jpg', alt: 'Viagem' },
-    { src: 'img/galeria/05.jpg', alt: 'Família' },
-    { src: 'img/galeria/06.jpg', alt: 'Noivado' },
+    { src: 'img/galeria/01.jpg', alt: 'Em Aparecida' },
+    { src: 'img/galeria/02.jpg', alt: 'Um dia de sol' },
+    { src: 'img/galeria/03.jpg', alt: 'Festa neon' },
+    { src: 'img/galeria/04.jpg', alt: 'O pedido' },
+    { src: 'img/galeria/05.jpg', alt: 'Noivos!' },
+    { src: 'img/galeria/06.jpg', alt: 'As alianças' },
   ],
 
   // ---------- Cerimônia ----------
