@@ -57,7 +57,14 @@ window.Pix = (function () {
     let mai = campo('00', 'br.gov.bcb.pix') + campo('01', chave);
     if (o.descricao) {
       const sobra = 99 - mai.length - 4;
-      if (sobra > 0) mai += campo('02', texto(o.descricao, sobra));
+      let d = texto(o.descricao, 99);
+      if (d.length > sobra) {                 // não cabe inteira: corta na última palavra que couber
+        d = d.slice(0, sobra);
+        const k = d.lastIndexOf(' ');
+        if (k > 0) d = d.slice(0, k);
+      }
+      d = d.trim();
+      if (sobra > 0 && d) mai += campo('02', d);
     }
 
     let payload =
