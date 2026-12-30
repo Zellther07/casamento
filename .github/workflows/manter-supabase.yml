@@ -1,0 +1,32 @@
+# Mantém o projeto gratuito do Supabase acordado. Depois de 7 dias sem nenhum acesso, o Supabase
+# pausa o projeto, e a confirmação de presença e o cartão param. Duas vezes por semana este robô
+# faz uma leitura leve na lista pública de presentes (a mesma que o site faz ao abrir).
+name: Manter o Supabase acordado
+
+on:
+  schedule:
+    - cron: '23 11 * * 1,4'   # segundas e quintas, 8h23 em Brasília
+  workflow_dispatch:
+
+permissions:
+  actions: write    # para reativar este agendamento: o GitHub desliga agendamentos de repositórios parados há 60 dias
+  contents: read
+
+jobs:
+  manter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://wixdgbjshfbqnvvrykkw.supabase.co
+      SUPABASE_CHAVE_PUBLICA: sb_publishable_NVO237tE86JMPLqD5HBPRA_ww-HiCmp   # a mesma chave pública do js/config.js
+    steps:
+      - name: Leitura leve no banco
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 --max-time 60 -o /dev/null \
+            -w 'Supabase respondeu HTTP %{http_code}\n' \
+            -H "apikey: $SUPABASE_CHAVE_PUBLICA" \
+            "$SUPABASE_URL/rest/v1/presentes_status?select=presente_id&limit=1"
+      - name: Reativar o agendamento
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/manter-supabase.yml/enable"
