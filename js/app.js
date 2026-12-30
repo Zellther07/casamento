@@ -564,7 +564,6 @@
             (p.quantidade > 1 && !dado ? '<small>' + disponiveis + ' de ' + p.quantidade + ' disponíveis</small>' : '') + '</div>' +
           '<button class="btn btn--bloco" type="button" data-id="' + esc(p.id) + '"' + (dado ? ' disabled' : '') + '>' + (dado ? 'Já presenteado' : (p.cota ? 'Contribuir' : 'Presentear')) + '</button>' +
           (quem ? '<p class="presente__por">' + (dado ? 'por ' : 'com carinho de ') + esc(quem) + '</p>' : '') +
-          (p.loja ? '<a class="presente__loja" href="' + esc(p.loja) + '" target="_blank" rel="noopener nofollow">ver modelo de referência</a>' : '') +
         '</div></article>';
     }
 

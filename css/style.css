@@ -250,8 +250,6 @@ p { margin: 0 0 1em; }
 .presente__imagem--foto .ico { opacity: 0; }
 .presente__imagem--capa img { object-fit: cover; }
 .presente__imagem--capa .ico { opacity: 0; }
-.presente__loja { display: block; text-align: center; margin-top: 12px; font: 400 11px/1.4 var(--sans); letter-spacing: .06em; color: var(--tinta-3); text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; }
-.presente__loja:hover { color: var(--ouro); text-decoration-color: var(--ouro); }
 .pag { margin-top: 40px; text-align: center; }
 .pag__info { font: 400 12px/1.6 var(--sans); letter-spacing: .08em; color: var(--tinta-3); margin-bottom: 14px; }
 .pag__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }

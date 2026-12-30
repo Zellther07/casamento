@@ -2,9 +2,10 @@
    LISTA DE PRESENTES — 100 produtos.
    Preços: pesquisa em Magazine Luiza e Amazon.com.br em set/2026, arredondados
    para o múltiplo de 50 acima — são valores de referência; o convidado paga o valor e ele cai
-   direto na conta do casal. Fotos e links apontam para a loja (modelo de referência).
+   direto na conta do casal. As fotos vêm da loja. O link "loja" fica só como anotação do modelo
+   (o site não mostra mais "ver modelo de referência", a pedido do casal em 30/12/2026).
 
-   Campos: id (único), categoria, nome, descricao, valor (R$), imagem (URL), loja (URL),
+   Campos: id (único), categoria, nome, descricao, valor (R$), imagem (URL), loja (URL, não aparece no site),
            icone (usado se a foto falhar), quantidade (quantas vezes pode ser dado; padrão 1).
            Opcional: cota: true + meta (várias pessoas contribuem com o valor que quiserem).
    ===================================================================== */
