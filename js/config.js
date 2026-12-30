@@ -61,7 +61,6 @@ window.CONFIG = {
     descricao: 'Missa com a celebração do Sacramento do Matrimônio.',
     mapa: 'Capela Sagrado Coração, R. Cel. Miguel Brizola de Oliveira, 752, Presidente Venceslau - SP',
     notas: [
-      { icone: 'relogio', texto: 'Chegue com 20 minutos de antecedência.' },
       { icone: 'traje',   texto: 'Traje: social completo.' },            // CONFIRMAR
     ],
   },
