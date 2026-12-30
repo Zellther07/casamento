@@ -95,17 +95,17 @@ window.CONFIG = {
 
   // ---------- Cartão de crédito (Mercado Pago via Supabase Edge Function) ----------
   cartao: {
-    ativo: true,             // false = mostra só o Pix
+    ativo: false,            // false = mostra só o Pix (liga quando o token do Mercado Pago estiver no Supabase)
     parcelas: 12,            // máximo de parcelas oferecido
     repassarTaxa: true,      // true = a taxa do MP é embutida no valor do cartão (vocês recebem o valor cheio)
-    taxaPercentual: 4.99,    // taxa do Mercado Pago no crédito (confira no seu painel)
+    taxaPercentual: 3.98,    // taxa do Mercado Pago no crédito à vista, recebendo em 30 dias (painel do MP, 30/12/2026)
   },
 
   // ---------- Supabase (registro de presentes e confirmações) ----------
-  // Deixe vazio enquanto não configurar: o site funciona, só não registra nada.
+  // Projeto "Casamento" (30/12/2026). Vazio = o site funciona, só não registra nada.
   supabase: {
-    url: '',        // ex.: 'https://xxxx.supabase.co'
-    anonKey: '',    // chave "anon public" (NUNCA a service_role)
+    url: 'https://wixdgbjshfbqnvvrykkw.supabase.co',
+    anonKey: 'sb_publishable_NVO237tE86JMPLqD5HBPRA_ww-HiCmp',   // chave PÚBLICA (publishable); NUNCA a secreta (sb_secret_…)
   },
 
   // Mostrar o primeiro nome de quem presenteou nos cartões ("Presenteado por Ana")

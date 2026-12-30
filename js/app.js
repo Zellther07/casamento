@@ -63,11 +63,14 @@
     toastTimer = setTimeout(() => t.classList.remove('toast--visivel'), ms || 3800);
   }
 
-  // ---------- Supabase (REST puro, só com a chave anon) ----------
+  // ---------- Supabase (REST puro, só com a chave pública) ----------
   const SB = {
     ativo: !!(C.supabase && C.supabase.url && C.supabase.anonKey),
     headers() {
-      return { apikey: C.supabase.anonKey, Authorization: 'Bearer ' + C.supabase.anonKey, 'Content-Type': 'application/json' };
+      // A chave pública nova (sb_publishable_…) vai só no apikey; a antiga (JWT "anon") também ia como Bearer.
+      const k = C.supabase.anonKey, h = { apikey: k, 'Content-Type': 'application/json' };
+      if (/^eyJ/.test(k)) h.Authorization = 'Bearer ' + k;
+      return h;
     },
     async get(tabela, query) {
       const r = await fetch(C.supabase.url + '/rest/v1/' + tabela + '?' + (query || ''), { headers: this.headers() });
@@ -403,7 +406,7 @@
 
     function painelCartao(vC) {
       const ajuda = C.cartao.repassarTaxa
-        ? 'O valor no cartão inclui a taxa da operadora (' + C.cartao.taxaPercentual + '%), para que o presente chegue inteiro ao casal. Parcele em até ' + C.cartao.parcelas + 'x.'
+        ? 'O valor no cartão inclui a taxa da operadora (' + (Number(C.cartao.taxaPercentual) || 0).toLocaleString('pt-BR') + '%), para que o presente chegue inteiro ao casal. Parcele em até ' + C.cartao.parcelas + 'x.'
         : 'Parcele em até ' + C.cartao.parcelas + 'x.';
       return '<form id="form-cartao" novalidate>' +
         '<p class="modal__valor" style="margin-bottom:6px">' + fmt(vC) + '</p><p class="ajuda" style="margin-top:0">' + esc(ajuda) + '</p>' +
