@@ -95,10 +95,10 @@ window.CONFIG = {
 
   // ---------- Cartão de crédito (Mercado Pago via Supabase Edge Function) ----------
   cartao: {
-    ativo: false,            // false = mostra só o Pix (liga quando o token do Mercado Pago estiver no Supabase)
+    ativo: true,             // false = mostra só o Pix
     parcelas: 12,            // máximo de parcelas oferecido
-    repassarTaxa: true,      // true = a taxa do MP é embutida no valor do cartão (vocês recebem o valor cheio)
-    taxaPercentual: 3.98,    // taxa do Mercado Pago no crédito à vista, recebendo em 30 dias (painel do MP, 30/12/2026)
+    repassarTaxa: false,     // false = o convidado paga o valor do presente e a taxa sai do que vocês recebem (escolha do casal, 30/12/2026)
+    taxaPercentual: 3.98,    // taxa do MP no crédito à vista, recebendo em 30 dias (painel, 30/12/2026); só entra no preço se repassarTaxa = true
   },
 
   // ---------- Supabase (registro de presentes e confirmações) ----------
@@ -133,5 +133,5 @@ window.CONFIG = {
 
   // ---------- Lista de presentes ----------
   // A lista (100 produtos, com fotos e preços pesquisados) está em js/presentes.js.
-  presentesPorPagina: 10,     // itens por página na lista de presentes
+  presentesPorPagina: 12,     // itens por página (12 enche todas as linhas com 1, 2, 3 ou 4 colunas)
 };
