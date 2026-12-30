@@ -486,7 +486,7 @@
         } else {
           console.info('[presente] Supabase não configurado; contribuição não salva:', { presente: p.id, valor, nome, msg });
         }
-        Presentes.registrarLocal(p, nome, valor);
+        Presentes.registrarLocal(p, nome);
         sucesso(nome);
         if (!SB.ativo && LOCAL) toast('Supabase ainda não configurado — nada foi salvo (modo de teste).');
       } catch (e) {
@@ -540,9 +540,11 @@
     const foiDado = p => { const s = status[p.id]; return !!s && !p.cota && s.qtd >= (p.quantidade || 1); };
 
     function card(p) {
-      const s = status[p.id] || { qtd: 0, total: 0, nomes: [] };
+      const s = status[p.id] || { qtd: 0, total: 0, nomes: [], declarados: [] };
       const dado = foiDado(p);
-      const quem = C.mostrarNomes && s.nomes && s.nomes.length ? s.nomes.slice(0, 3).join(', ') + (s.nomes.length > 3 ? ' e outros' : '') : '';
+      // Presenteado: só os nomes confirmados. Disponível: também quem declarou um Pix que o casal ainda não conferiu.
+      const nomes = dado ? s.nomes : s.nomes.concat(s.declarados);
+      const quem = C.mostrarNomes && nomes.length ? nomes.slice(0, 3).join(', ') + (nomes.length > 3 ? ' e outros' : '') : '';
       let progresso = '';
       if (p.cota && p.meta) {
         const pct = Math.min(100, Math.round((s.total / p.meta) * 100));
@@ -561,7 +563,7 @@
           '<div class="presente__valor">' + (p.cota ? 'a partir de ' + fmt(p.valor) : fmt(p.valor)) +
             (p.quantidade > 1 && !dado ? '<small>' + disponiveis + ' de ' + p.quantidade + ' disponíveis</small>' : '') + '</div>' +
           '<button class="btn btn--bloco" type="button" data-id="' + esc(p.id) + '"' + (dado ? ' disabled' : '') + '>' + (dado ? 'Já presenteado' : (p.cota ? 'Contribuir' : 'Presentear')) + '</button>' +
-          (quem && s.qtd ? '<p class="presente__por">' + (dado ? 'por ' : 'com carinho de ') + esc(quem) + '</p>' : '') +
+          (quem ? '<p class="presente__por">' + (dado ? 'por ' : 'com carinho de ') + esc(quem) + '</p>' : '') +
           (p.loja ? '<a class="presente__loja" href="' + esc(p.loja) + '" target="_blank" rel="noopener nofollow">ver modelo de referência</a>' : '') +
         '</div></article>';
     }
@@ -604,7 +606,8 @@
       try {
         const rows = await SB.get('presentes_status', 'select=*');
         status = {};
-        rows.forEach(r => { status[r.presente_id] = { qtd: Number(r.qtd) || 0, total: Number(r.total) || 0, nomes: r.nomes || [] }; });
+        // qtd/total/nomes = confirmado (cartão aprovado ou Pix conferido); declarados = Pix ainda não conferido
+        rows.forEach(r => { status[r.presente_id] = { qtd: Number(r.qtd) || 0, total: Number(r.total) || 0, nomes: r.nomes || [], declarados: r.nomes_declarado || [] }; });
         render();
       } catch (e) { console.warn('Status dos presentes indisponível:', e); }
     }
@@ -614,9 +617,10 @@
     carregarStatus();
     return {
       recarregar: carregarStatus,
-      registrarLocal(p, nome, v) {
-        const s = status[p.id] || { qtd: 0, total: 0, nomes: [] };
-        s.qtd += 1; s.total += Number(v) || 0; s.nomes.push(primeiroNome(nome));
+      // Pix declarado: o nome aparece na hora; o presente só fica "presenteado" quando o casal confere o Pix
+      registrarLocal(p, nome) {
+        const s = status[p.id] || { qtd: 0, total: 0, nomes: [], declarados: [] };
+        s.declarados.push(primeiroNome(nome));
         status[p.id] = s;
         render();
       },
